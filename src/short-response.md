@@ -16,7 +16,7 @@ With OOP in JavaScript, it's possible to use factory functions to achieve encaps
 How would you explain to a budding developer what the drawbacks of using factory functions are and why it is better to use classes instead?
 
 ## Response 1
-
+**Factory functions** don't use the `new` or `this` keyword, so each object gets its own copy of functions, which can waste memory. **Classes** allow you to define a single function shared by all objects. They also make it easier to keep certain properties or methods **private**. Creating multiple similar objects is simpler and reliable with classes. Using `new` with a class automatically sets up the object, and `this` inside the class refers to that object, so you don't have to set up the object or assign properties yourself.
 
 ---
 
@@ -25,8 +25,23 @@ How would you explain to a budding developer what the drawbacks of using factory
 Explain what factors you should consider when deciding to make a property/method private? Provide an example to support your response.
 
 ## Response 2
+**Private** properties and methods are only accessible within the class, so the code outside the class cannot be accessed or modified directly. A private property stores data that should be hidden like sensitive information, and a private method contains logic that should not be exposed outside the class. You should make a property or method private when you want to protect it from being changed or misused. For example, in the `Employee` class below, `#ssn` and `#salary` are private because they contain sensitive information, and `#validateSSN(ssn)` is private because it handles sensitive validation. This ensures the data is safe and the class controls how it is accessed or modified.
 
+```js
+class Employee {
+  #ssn;
+  #salary;
+  constructor(name, ssn, salary) {
+    this.name = name;
+    this.#ssn = ssn;
+    this.#salary = salary;
+  }
 
+  #validateSSN(ssn) {
+    ...
+  }
+}
+```
 ---
 
 ## Prompt 3
@@ -34,6 +49,23 @@ Explain what factors you should consider when deciding to make a property/method
 Explain what factors you should consider when deciding to make a property/method static? Provide an example to support your response.
 
 ## Response 3
+A **static** property or method belongs to the class itself and not individual **instances**, so it is shared across all objects created from that class. You should make a property or a method static when it is shared by all objects of the class, instead of it belonging to each individal object. Static methods must be called on the class directly, not on an object instance. For example, in a `Cat` class, a static method can track how many cats have been created, and a static method can return that number. This makes it easier to manage data or behavior that is common to all instances of the class.
+
+```js
+class Cat {
+  static totalCats = 0;
+
+  constructor(name) {
+    this.name = name;
+    Cat.totalCats += 1;
+  }
+
+  static catCount() {
+    return `There are ${Cat.totalCats} cats in total`
+  }
+}
+```
+
 
 ---
 
@@ -56,3 +88,4 @@ class Vault {
 Identify what the mistake is, explain why it is a problem, and suggest a way to fix it.
 
 ## Response 4
+The mistake is that `listSecrets()` directly returns the private array `#secrets`. This is a problem because it allows the code outside the class to mutate the original data. To fix this, the method should return a copy of the array instead of the original. One way to do this is by using the **spread operator**: `return [...this.#friends]` rather than `return this.#secrets`.
